@@ -1,42 +1,31 @@
 {
-  "name": "artist-exchange",
+  "name": "artist-exchange-web",
   "version": "1.0.0",
-  "main": "expo-router/entry",
+  "private": true,
   "scripts": {
-    "start": "expo start --offline",
-    "start:online": "expo start",
-    "android": "expo start --offline --android",
-    "ios": "expo start --offline --ios",
-    "web": "expo start --offline --web"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "parse-artists": "node scripts/parse_artists.js"
   },
   "dependencies": {
-    "@clerk/clerk-expo": "^2.19.31",
-    "expo": "~57.0.0",
-    "expo-auth-session": "~57.0.13",
-    "expo-constants": "~57.0.19",
-    "expo-linear-gradient": "~57.0.2",
-    "expo-linking": "~57.0.11",
-    "expo-router": "~57.0.23",
-    "expo-secure-store": "~57.0.4",
-    "expo-status-bar": "~57.0.1",
-    "expo-web-browser": "~57.0.3",
+    "@clerk/nextjs": "^6.33.0",
     "firebase": "^12.16.0",
-    "react": "19.2.3",
-    "react-dom": "19.2.3",
-    "react-native": "0.86.3",
-    "react-native-chart-kit": "^7.0.2",
-    "react-native-gesture-handler": "~2.32.0",
-    "react-native-reanimated": "4.5.1",
-    "react-native-safe-area-context": "~5.7.0",
-    "react-native-screens": "~4.26.0",
-    "react-native-svg": "15.15.4",
-    "react-native-web": "^0.21.2",
-    "react-native-worklets": "0.10.1"
+    "lucide-react": "^0.511.0",
+    "next": "^15.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "recharts": "^2.15.3"
   },
   "devDependencies": {
-    "@types/react": "~19.2.4",
-    "babel-preset-expo": "~57.0.0",
-    "typescript": "~6.0.3"
-  },
-  "private": true
+    "@tailwindcss/postcss": "^4.1.10",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "postcss": "^8.5.4",
+    "tailwindcss": "^4.1.10",
+    "typescript": "^5.8.3"
+  }
 }

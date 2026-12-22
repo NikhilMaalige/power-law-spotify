@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 
 const csvPath = path.join(__dirname, '..', 'artists_deduped.csv');
-const outPath = path.join(__dirname, '..', 'constants', 'artistsData.json');
+const outPath = path.join(__dirname, '..', 'src', 'data', 'artistsData.json');
 
 const MIN_PRICE = 8;
 const MAX_PRICE = 320;
