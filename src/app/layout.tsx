@@ -4,7 +4,7 @@ import { UserDocProvider } from '@/components/UserDocProvider';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Artist Exchange — Discover & Invest in Rising Artists',
+  title: 'Musevestments — Discover & Invest in Rising Artists',
   description:
     'A gamified music discovery platform where you invest virtual coins in up-and-coming artists and generate AI-powered hidden-gem playlists.',
   icons: {

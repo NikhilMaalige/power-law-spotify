@@ -12,7 +12,7 @@ function getFallbackLastFmInfo(artistName: string): LastFmArtistInfo {
       name: local.name,
       listeners: local.listeners || 0,
       playcount: local.playcount || 0,
-      bio: `${local.name} is featured in the Artist Exchange catalog with ${(local.followers || 0).toLocaleString()} Spotify followers.`,
+      bio: `${local.name} is featured in the Musevestments catalog with ${(local.followers || 0).toLocaleString()} Spotify followers.`,
       tags: local.genres || ['indie', 'alternative'],
       similar: [],
     };
@@ -93,6 +93,10 @@ export async function getLastFmTopTracks(
     if (!res.ok) return [];
 
     const data = await res.json();
+    if (data.error) {
+      console.warn(`Last.fm top tracks API error ${data.error}:`, data.message);
+      return [];
+    }
     const tracks = data.toptracks?.track;
     if (!tracks) return [];
     const list = Array.isArray(tracks) ? tracks : [tracks];

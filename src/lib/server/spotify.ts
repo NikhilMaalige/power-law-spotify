@@ -167,32 +167,51 @@ export async function getSpotifyTopTracks(
   if (!token) return [];
 
   let spotifyId = artistId;
+  const artistName =
+    artistNameHint ||
+    (artistId.startsWith('name:') ? artistId.slice(5) : findCatalogArtist(artistId)?.name);
 
   if (artistId.startsWith('artist-') || artistId.startsWith('name:') || artistNameHint) {
-    const name =
-      artistNameHint ||
-      (artistId.startsWith('name:') ? artistId.slice(5) : findCatalogArtist(artistId)?.name);
-    if (name) {
-      const found = await getSpotifyArtistByName(name);
+    if (artistName) {
+      const found = await getSpotifyArtistByName(artistName);
       if (found?.id) spotifyId = found.id;
     }
   }
 
-  if (spotifyId.startsWith('artist-') || spotifyId.startsWith('name:')) {
-    return [];
+  if (!spotifyId.startsWith('artist-') && !spotifyId.startsWith('name:')) {
+    try {
+      const res = await fetch(
+        `https://api.spotify.com/v1/artists/${encodeURIComponent(spotifyId)}/top-tracks?market=US`,
+        { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store' }
+      );
+      if (res.ok) {
+        const data = await res.json();
+        const tracks = (data.tracks || []) as SpotifyTrack[];
+        if (tracks.length > 0) return tracks;
+      }
+    } catch {
+      // fall through to track search fallback
+    }
   }
 
-  try {
-    const res = await fetch(
-      `https://api.spotify.com/v1/artists/${encodeURIComponent(spotifyId)}/top-tracks?market=US`,
-      { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store' }
-    );
-    if (!res.ok) return [];
-    const data = await res.json();
-    return (data.tracks || []) as SpotifyTrack[];
-  } catch {
-    return [];
+  // Fallback for Spotify apps where /artists/{id}/top-tracks returns 403
+  if (artistName) {
+    try {
+      const q = `artist:${artistName}`;
+      const res = await fetch(
+        `https://api.spotify.com/v1/search?type=track&q=${encodeURIComponent(q)}&limit=5`,
+        { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store' }
+      );
+      if (res.ok) {
+        const data = await res.json();
+        return (data.tracks?.items || []) as SpotifyTrack[];
+      }
+    } catch {
+      // ignore
+    }
   }
+
+  return [];
 }
 
 export async function searchSpotifyTrack(

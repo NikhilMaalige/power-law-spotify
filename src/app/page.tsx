@@ -28,7 +28,7 @@ export default async function LandingPage() {
               <TrendingUp className="h-5 w-5" />
             </div>
             <span className="text-lg font-extrabold tracking-tight text-[#1F2937]">
-              Artist <span className="text-[#FF6B6B]">Exchange</span>
+              Muse<span className="text-[#FF6B6B]">vestments</span>
             </span>
           </div>
 
@@ -147,7 +147,7 @@ export default async function LandingPage() {
       </section>
 
       <footer className="border-t border-[#E5E7EB] bg-white py-8 text-center text-sm text-[#6B7280]">
-        Artist Exchange — Built for music discovery. Virtual coins only, no real money.
+        Musevestments — Built for music discovery. Virtual coins only, no real money.
       </footer>
     </div>
   );

@@ -11,7 +11,7 @@ export default function SignInPage() {
           <TrendingUp className="h-5 w-5" />
         </div>
         <span className="text-xl font-extrabold tracking-tight text-[#1F2937]">
-          Artist <span className="text-[#FF6B6B]">Exchange</span>
+          Muse<span className="text-[#FF6B6B]">vestments</span>
         </span>
       </Link>
 
